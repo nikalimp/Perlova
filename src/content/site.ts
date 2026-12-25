@@ -73,5 +73,7 @@ export const site = {
 export const nav = [
   { href: "/books/", label: "Книги" },
   { href: "/about/", label: "Об авторе" },
+  { href: "/translations/", label: "Переводы" },
+  { href: "/meetings/", label: "Встречи" },
   { href: "/contacts/", label: "Контакты" },
 ];

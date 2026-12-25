@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Panel } from "@/components/panel";
 import { about, aboutVoice } from "@/content/about";
 import { books } from "@/content/books";
@@ -60,6 +61,13 @@ export default function About() {
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">{about.otherBooks.map((x) => <li key={x}>{x}</li>)}</ul>
           <h3 className="mt-8 text-lg font-semibold">Переводы</h3>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">{about.translations.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p className="mt-4 text-[15px]"><Link href="/translations/" className="underline underline-offset-4">Все переводы Евгении Перловой →</Link></p>
+          <h3 className="mt-8 text-lg font-semibold">Профили на площадках</h3>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            {site.socials.map((s) => (
+              <li key={s.href}><a href={s.href} target="_blank" rel="noopener" className="underline underline-offset-4">{s.label}</a></li>
+            ))}
+          </ul>
         </Container>
       </Section>
 
@@ -72,6 +80,7 @@ export default function About() {
               <li key={m.text} className="grid gap-1 py-3 @md:grid-cols-[9rem_1fr]"><span className="text-sm text-muted-foreground">{m.date}</span><span>{m.text}</span></li>
             ))}
           </ul>
+          <p className="mt-5 text-[15px]"><Link href="/meetings/" className="underline underline-offset-4">Форматы встреч и как пригласить автора →</Link></p>
         </Container>
       </Section>
       <Cta title="Пригласить Евгению Перлову на встречу" />

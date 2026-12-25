@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bookBySlug, books } from "@/content/books";
 import { site } from "@/content/site";
@@ -141,6 +142,13 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           <Container>
             <Eyebrow>Ещё книги</Eyebrow>
             <div className="mt-4 grid grid-cols-2 gap-6 @md:grid-cols-4">{related.map((r) => <BookCard key={r.slug} b={r} />)}</div>
+            <p className="mt-8 text-muted-foreground">
+              Смотрите{" "}
+              <Link href="/books/" className="underline underline-offset-4">все книги автора</Link>,{" "}
+              <Link href="/about/" className="underline underline-offset-4">биографию и награды</Link>,{" "}
+              <Link href="/translations/" className="underline underline-offset-4">переводы</Link> и{" "}
+              <Link href="/meetings/" className="underline underline-offset-4">встречи с читателями</Link>.
+            </p>
           </Container>
         </Section>
       )}

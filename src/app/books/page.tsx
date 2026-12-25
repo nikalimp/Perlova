@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Panel } from "@/components/panel";
 import { books } from "@/content/books";
 import { home } from "@/content/home";
@@ -45,6 +46,12 @@ export default function Books() {
               </section>
             ))}
           </div>
+          <p className="mt-12 max-w-3xl text-muted-foreground">
+            Кроме собственных книг, Евгения Перлова переводит зарубежную детскую литературу — смотрите раздел{" "}
+            <Link href="/translations/" className="underline underline-offset-4">«Переводы»</Link>. Биография, награды и список публикаций в сборниках — на странице{" "}
+            <Link href="/about/" className="underline underline-offset-4">«Об авторе»</Link>, а расписание форматов и прошедших событий — в разделе{" "}
+            <Link href="/meetings/" className="underline underline-offset-4">«Встречи с читателями»</Link>.
+          </p>
         </Container>
       </Section>
       <Cta />
