@@ -81,7 +81,7 @@ export const books: Book[] = [
       { q: "Сколько стихов в сборнике?", a: "18 стихотворений, среди них «Звёздный кит», «Остров потерянных носков», «КарМАМ» и «Счастье»." },
     ],
     planet: "kuv",
-    related: ["dub-orekh-i-mochalo", "tsvetnye-zapakhi-leta"],
+    related: ["dub-orekh-i-mochalo", "tsvetnye-zapakhi-leta", "tantsy-ogurtsy-i-bolshie-mechty"],
   },
   {
     slug: "dub-orekh-i-mochalo",
@@ -152,7 +152,7 @@ export const books: Book[] = [
       { q: "О чём говорит название?", a: "Это детская игра-присказка: «Дуб, орех или мочало? Начинаем всё сначала». В книге она значит, что начать заново можно всегда." },
     ],
     planet: "dub",
-    related: ["tsvetnye-zapakhi-leta", "kuvshinki"],
+    related: ["tsvetnye-zapakhi-leta", "kuvshinki", "tantsy-ogurtsy-i-bolshie-mechty"],
   },
   {
     slug: "tsvetnye-zapakhi-leta",
@@ -211,7 +211,7 @@ export const books: Book[] = [
       { q: "Есть ли электронная и аудиоверсия?", a: "Да, на Литрес и в Яндекс Книгах." },
     ],
     planet: "fan",
-    related: ["dub-orekh-i-mochalo", "kuvshinki"],
+    related: ["dub-orekh-i-mochalo", "kuvshinki", "tantsy-ogurtsy-i-bolshie-mechty"],
   },
   {
     slug: "asfodel",
@@ -259,7 +259,7 @@ export const books: Book[] = [
       { q: "Есть ли электронная версия?", a: "Да, на Литрес. Печатная версия — в книжных магазинах." },
     ],
     planet: "asf",
-    related: ["day-mne-ruku", "tantsy-ogurtsy-i-bolshie-mechty"],
+    related: ["day-mne-ruku", "tantsy-ogurtsy-i-bolshie-mechty", "tsvetnye-zapakhi-leta"],
   },
   {
     slug: "tantsy-ogurtsy-i-bolshie-mechty",
@@ -307,7 +307,7 @@ export const books: Book[] = [
       { q: "Есть ли продолжение?", a: "Да, повесть «Дай мне руку» продолжает историю Есении." },
       { q: "Где найти книгу?", a: "Сейчас её нет в продаже в крупных магазинах. Спросите в библиотеке или следите за новостями в Telegram-канале автора." },
     ],
-    related: ["day-mne-ruku", "asfodel"],
+    related: ["day-mne-ruku", "asfodel", "tsvetnye-zapakhi-leta"],
   },
   {
     slug: "day-mne-ruku",
@@ -346,7 +346,7 @@ export const books: Book[] = [
       { q: "Это продолжение?", a: "Да, это продолжение истории Есении из повести «Танцы, огурцы и большие мечты»." },
       { q: "Где найти книгу?", a: "Сейчас её нет в продаже в крупных магазинах. Спросите в библиотеке или следите за новостями в Telegram-канале автора." },
     ],
-    related: ["tantsy-ogurtsy-i-bolshie-mechty", "asfodel"],
+    related: ["tantsy-ogurtsy-i-bolshie-mechty", "asfodel", "dub-orekh-i-mochalo"],
   },
 ];
 

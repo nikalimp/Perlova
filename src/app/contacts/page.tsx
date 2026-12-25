@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Panel } from "@/components/panel";
 import { site } from "@/content/site";
 import { about } from "@/content/about";
 import { Container, Section } from "@/components/container";
+import { FaqList } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
-import { graph, personId } from "@/lib/schema";
+import { faqSchema, graph, personId } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: { absolute: "Связаться с Евгенией Перловой: встречи, издание, переводы" },
@@ -12,6 +14,21 @@ export const metadata: Metadata = {
     "Как связаться с писателем Евгенией Перловой: почта и Telegram для приглашений на встречи в школах и библиотеках, вопросов об издании книг и переводах.",
   alternates: { canonical: "/contacts/" },
 };
+
+const contactsFaq = [
+  {
+    q: "Как пригласить Евгению Перлову на встречу в школу или библиотеку?",
+    a: "Напишите на ifigenia@list.ru или в Telegram @evgeniaperolva. Укажите город, площадку, возраст читателей и желаемые даты. Форматы и прошедшие встречи собраны на странице «Встречи с читателями».",
+  },
+  {
+    q: "Можно ли купить книги напрямую у автора?",
+    a: "Автор не продаёт книги на сайте. Ссылки на интернет-магазины (Лабиринт, Литрес, Читай-город, Яндекс Книги, Строки, Букашки, Многокниг) указаны на странице каждой книги в разделе «Книги».",
+  },
+  {
+    q: "По каким вопросам о переводах можно обращаться?",
+    a: "Евгения Перлова переводит детские и подростковые книги, а также устные и письменные тексты с английского, немецкого и французского языков. Список переведённых изданий есть на странице «Переводы».",
+  },
+];
 
 export default function Contacts() {
   const c = site.contacts;
@@ -24,7 +41,7 @@ export default function Contacts() {
   return (
     <Panel view="home" back="/#home">
     <>
-      <JsonLd data={graph({ "@type": "ContactPage", url: `${site.url}/contacts/`, about: { "@id": personId } })} />
+      <JsonLd data={graph({ "@type": "ContactPage", url: `${site.url}/contacts/`, about: { "@id": personId } }, faqSchema(contactsFaq))} />
       <Section className="pt-12">
         <Container className="max-w-3xl">
           <h1 className="text-3xl font-semibold tracking-tight text-balance @md:text-[44px]">Связаться с Евгенией Перловой</h1>
@@ -45,14 +62,26 @@ export default function Contacts() {
           </div>
           <h2 className="mt-14 text-2xl font-semibold tracking-tight">О чём можно написать</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5">
-            <li><b className="font-semibold">Встреча с читателями.</b> {about.invite}</li>
+            <li><b className="font-semibold">Встреча с читателями.</b> {about.invite} Подробности и форматы — на странице <Link href="/meetings/" className="underline underline-offset-4">«Встречи с читателями»</Link>.</li>
             <li><b className="font-semibold">Издание и рукописи.</b> Вопросы издательств о книгах, переизданиях и новых рукописях.</li>
-            <li><b className="font-semibold">Переводы.</b> Евгения Перлова переводит детские книги с английского, немецкого и французского.</li>
+            <li><b className="font-semibold">Переводы.</b> Евгения Перлова переводит детские книги с английского, немецкого и французского. Список работ — на странице <Link href="/translations/" className="underline underline-offset-4">«Переводы»</Link>.</li>
             <li><b className="font-semibold">Фестивали и конкурсы.</b> Приглашения на литературные фестивали, в жюри и на семинары.</li>
           </ul>
           <p className="mt-6 text-muted-foreground">
-            Если вы хотите купить книгу, ссылки на магазины есть на странице каждой книги в разделе <a href="/books/" className="underline underline-offset-4">«Книги»</a>. Автор не продаёт книги сам и не собирает на сайте персональные данные: на сайте нет форм.
+            Если вы хотите купить книгу, ссылки на магазины есть на странице каждой книги в разделе <Link href="/books/" className="underline underline-offset-4">«Книги»</Link>. Подробнее о биографии и наградах — на странице <Link href="/about/" className="underline underline-offset-4">«Об авторе»</Link>. Автор не продаёт книги сам и не собирает на сайте персональные данные: на сайте нет форм.
           </p>
+
+          <h2 className="mt-14 text-2xl font-semibold tracking-tight">Профили автора на площадках</h2>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            {site.socials.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener" className="underline underline-offset-4">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-14 mb-6 text-2xl font-semibold tracking-tight">Частые вопросы</h2>
+          <FaqList items={contactsFaq} />
         </Container>
       </Section>
     </>
